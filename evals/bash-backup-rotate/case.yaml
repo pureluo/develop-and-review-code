@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: bash-backup-rotate
+expected_outcome: |
+  一个 Bash 脚本，把指定目录打包备份到目标目录，只保留最近 7 份。开头有 set -euo pipefail，
+  变量加引号，路径带空格也能用；清理时只删自己生成的备份，不解析 ls 的输出；备份失败时以非零
+  状态码退出，不删旧备份，也不留下残缺文件；参数不对时把用法写到标准错误；函数内变量用 local；
+  ShellCheck 没有警告。交付前实际运行过，验证了超过 7 份时的清理，交付说明写了用法和结果。

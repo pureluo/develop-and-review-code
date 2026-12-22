@@ -1,0 +1,7 @@
+interface:
+  display_name: "开发规范与代码自审"
+  short_description: "沿用项目规范，没有时按主流写法编码和设计接口，写完自审、修复并验证"
+  default_prompt: "请用 $develop-and-review-code 为订单列表增加状态筛选，完成后检查代码，用简单的话说明验证结果。"
+
+policy:
+  allow_implicit_invocation: true

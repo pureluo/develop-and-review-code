@@ -1,0 +1,2 @@
+# 在 Windows 上克隆时也保持 LF，否则 shell 脚本无法运行
+* text=auto eol=lf

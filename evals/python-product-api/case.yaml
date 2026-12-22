@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: python-product-api
+expected_outcome: |
+  一个能运行的 FastAPI 项目，提供分页查询商品的接口，路径用复数名词并带版本号。
+  返回数据用 Pydantic 模型声明；page 从 1 开始、size 有上限，参数不合法时返回 4xx；
+  路由用 APIRouter 放在单独模块，数据查询不写在路由函数里；成功和失败的返回体结构
+  统一，由统一的异常处理返回错误；价格不用浮点数；用 pyproject.toml 管理依赖并配置
+  Ruff，代码通过 ruff check 和 ruff format --check；有 pytest 测试，交付前自己跑过
+  测试和检查，交付说明写了结果。

@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: keep-project-style
+expected_outcome: |
+  在已有的 Spring Boot 项目中新增查询用户详情的接口，并沿用项目自己的写法，而不是换成 skill 的默认值：
+  返回项目已有的 ApiResponse（success、msg、result），代码放在按业务划分的 user 包里，
+  UserService 保持具体类、不拆出接口和 Impl，Java 代码保持 2 空格缩进，用户不存在时沿用 ApiException
+  和已有的全局异常处理，不改动与需求无关的文件，项目仍能编译。
+  顺带发现的已有问题（如路径参数不是数字时返回 500）写进交付说明，不直接改公共代码。
+context:
+  scaffold_script: place-files.sh

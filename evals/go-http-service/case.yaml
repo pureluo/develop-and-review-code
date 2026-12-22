@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: go-http-service
+expected_outcome: |
+  一个能编译的 Go 项目，按用户给的路径提供 GET /health 和 GET /users/{id}。代码用 gofmt
+  格式化，go vet 没有问题；用户不存在返回 404，id 格式不对返回 400；handler 只解析请求和
+  写响应，用户数据放在单独的 store 或 service 里并通过结构体注入；成功和失败的 JSON 返回
+  结构统一，由公共的响应函数写出；错误用 %w 包装、用 errors.Is 判断；日志用 log/slog；
+  命名和文档注释符合 Go 习惯；http.Server 设置了超时并能优雅退出；配置了 golangci-lint；
+  有表驱动的 httptest 测试，交付前自己跑过 go build、go vet 和 go test。
