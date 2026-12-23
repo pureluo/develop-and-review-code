@@ -35,7 +35,7 @@
 - 控制器不写业务逻辑。业务放在服务中，写成接口 `IXxxService` 加实现 `XxxService`。数据访问用 EF Core 的 `DbContext` 或项目已有的仓储。
 - 入参用 DTO，用数据注解或 FluentValidation 校验。不直接返回 EF 实体。
 - EF Core 查询不在循环里逐条查数据库，只读查询加 `AsNoTracking()`，过滤条件在数据库端执行，不先把整张表读进内存。
-- 统一异常处理用中间件或 `IExceptionHandler`（.NET 8 及以上），返回格式按 [接口设计指南](../api-design.md)。
+- 统一异常处理用中间件或 `IExceptionHandler`（.NET 8 及以上），返回格式按 [接口设计指南](../api-design.md)，包括参数校验失败时自动返回的 400。
 
 ## 注释和测试
 

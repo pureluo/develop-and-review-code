@@ -52,13 +52,15 @@
 
 所有接口共用一套返回体和一个全局异常处理入口，不在每个接口里各自拼返回值、各自写 try/catch。
 
+框架自己产生的错误默认用框架的格式，也要转成同一种返回体，尤其是参数校验失败、路径不存在、未登录和没有权限。写完后实际发一个参数不合法的请求，确认返回格式。
+
 | 技术栈 | 做法 |
 | --- | --- |
-| Spring Boot | `common` 包中放 `Result<T>`（静态方法 `ok(data)` 和 `fail(errorCode)`）、错误码枚举 `ErrorCode`、业务异常 `BusinessException`，以及加了 `@RestControllerAdvice` 的 `GlobalExceptionHandler`。 |
-| FastAPI | 泛型 Pydantic 模型 `Result[T]` 作为响应模型，自定义业务异常，用 `app.exception_handler` 注册统一处理。 |
+| Spring Boot | `common` 包中放 `Result<T>`（静态方法 `ok(data)` 和 `fail(errorCode)`）、错误码枚举 `ErrorCode`、业务异常 `BusinessException`，以及加了 `@RestControllerAdvice` 的 `GlobalExceptionHandler`。它继承 `ResponseEntityExceptionHandler`，在 `handleExceptionInternal` 中把框架的错误转成 `Result`，否则兜底的 `Exception` 处理会把 404、405 变成 500。用了 Spring Security 时，过滤器里产生的 401 和 403 不经过它，要另外配置 `AuthenticationEntryPoint` 和 `AccessDeniedHandler`。 |
+| FastAPI | 泛型 Pydantic 模型 `Result[T]` 作为响应模型，自定义业务异常，用 `app.exception_handler` 注册统一处理。同时注册 `RequestValidationError` 和 Starlette 的 `HTTPException`，否则参数错误返回的是默认的 422 和 `detail` 格式。 |
 | Express / NestJS | Express 用最后注册的错误处理中间件；NestJS 用异常过滤器处理错误，用拦截器包装成功的返回值。 |
 | Go | 一个 `response` 包提供 `OK(w, data)`、`Fail(w, err)` 这样的函数，handler 只调用它们。 |
-| ASP.NET Core | `Result<T>` 加 `IExceptionHandler` 或异常处理中间件。 |
+| ASP.NET Core | `Result<T>` 加 `IExceptionHandler` 或异常处理中间件。加了 `[ApiController]` 的控制器在参数校验失败时直接返回 `ValidationProblemDetails`，不经过异常处理，要用 `ConfigureApiBehaviorOptions` 设置 `InvalidModelStateResponseFactory`。 |
 | Laravel | API Resource 统一输出格式，异常在 `bootstrap/app.php` 的 `withExceptions` 中统一渲染。 |
 
 ## 函数和类的公开接口

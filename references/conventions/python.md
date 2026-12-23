@@ -31,7 +31,7 @@
 - Django：按业务拆分 app。视图保持精简，业务逻辑放在模型方法或单独的服务模块。关联查询用 `select_related`、`prefetch_related`，不在循环里查询。
 - FastAPI：请求和响应用 Pydantic 模型声明，路由按模块拆到 `APIRouter`，数据库会话、当前用户等依赖用 `Depends` 注入。`async def` 里不调用会阻塞的同步函数。
 - Flask：用应用工厂和蓝图组织路由。
-- 接口的返回格式按 [接口设计指南](../api-design.md)。
+- 接口的返回格式按 [接口设计指南](../api-design.md)，包括框架自带的参数校验错误。
 
 ## 注释和测试
 
