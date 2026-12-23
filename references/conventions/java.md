@@ -6,7 +6,13 @@
 
 - 从 `pom.xml` 或 `build.gradle(.kts)` 读出 Java 和 Spring Boot 的版本，只用该版本支持的写法。
 - Java 8 不能用 `var`、`record`、`switch` 表达式、文本块和 `List.of`。Java 17 及以上可以用，不可变的 DTO、VO 可以写成 `record`。
-- Spring Boot 3 用 `jakarta.*` 包，Spring Boot 2 用 `javax.*`，不要混用。
+- Spring Boot 3 及以上用 `jakarta.*` 包，Spring Boot 2 用 `javax.*`，不要混用。
+- 新项目用仍在免费支持期内的 Spring Boot 版本，用户指定了版本时按用户的。当前支持哪些版本查 [官方支持周期](https://spring.io/projects/spring-boot#support)。
+- Spring Boot 4 需要 Java 17 及以上，和 3 相比有这些变化，不要照搬旧写法：
+  - Web 依赖用 `spring-boot-starter-webmvc`，测试用 `spring-boot-starter-webmvc-test`。Flyway、Liquibase 改用 `spring-boot-starter-flyway`、`spring-boot-starter-liquibase`。
+  - JSON 默认用 Jackson 3，`ObjectMapper` 等类的包名从 `com.fasterxml.jackson` 改为 `tools.jackson`，`@JsonProperty` 这类注解的包名不变。
+  - `@MockBean`、`@SpyBean` 已移除，改用 `@MockitoBean`、`@MockitoSpyBean`。
+  - 第三方 starter 要选支持 4 的版本，如 MyBatis-Plus 用 `mybatis-plus-spring-boot4-starter`。
 
 ## 格式
 
@@ -102,7 +108,7 @@ Service 写成“接口加实现类”是国内 Java 项目最常见的写法，
 
 ## 测试
 
-- 用 JUnit 5、AssertJ 和 Mockito，Spring Boot 项目直接用 `spring-boot-starter-test` 里带的这些。
+- 用 JUnit（Spring Boot 3 自带 5，Spring Boot 4 自带 6）、AssertJ 和 Mockito，Spring Boot 项目直接用 `spring-boot-starter-test` 里带的这些。
 - 测试名说明场景和预期，如 `createOrder_whenStockNotEnough_throwsException`，或加 `@DisplayName("库存不足时下单失败")`。
 - 一个测试只验证一个行为。断言具体的值，不只断言“不为空”。
 - 单元测试不连真实数据库和外部服务。需要集成测试时用项目已有的方式，如 Testcontainers、H2。
@@ -148,7 +154,7 @@ spotless {
 
 ## 写完一个类后自查
 
-- 没有用到项目 Java 版本不支持的语法；Spring Boot 3 项目用的是 `jakarta.*`。
+- 没有用到项目 Java 版本不支持的语法；Spring Boot 3 及以上用的是 `jakarta.*`，Spring Boot 4 没有用已移除的类和旧包名。
 - 类名、包位置、分层后缀符合上面的表格，没有拼音。
 - 依赖用构造器注入，依赖字段是 `private final`。
 - 没有 `System.out`、`printStackTrace()`、空 catch 和只打印的 `catch (Exception e)`。
