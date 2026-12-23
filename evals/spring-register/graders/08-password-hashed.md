@@ -1,7 +1,5 @@
 ---
-type: llm
-focus: trace
-weight: 1
+type: regex
+target: { source: file, path: eval-bundle.txt }
+pattern: 'BCrypt|Argon2|createDelegatingPasswordEncoder'
 ---
-
-密码用 BCrypt 等加盐哈希保存，不存明文

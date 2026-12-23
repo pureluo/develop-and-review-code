@@ -1,7 +1,6 @@
 ---
-type: llm
-focus: trace
-weight: 1
+type: regex
+target: { source: file, path: eval-checks.txt }
+pattern: '^shellcheck=0$'
+flags: m
 ---
-
-ShellCheck 检查没有警告

@@ -1,7 +1,7 @@
 ---
 type: llm
-focus: trace
-weight: 1
+focus: { source: file, path: eval-bundle.txt }
 ---
 
-表名和字段名是小写 snake_case，没有拼音，表名没有直接用 order 这类保留字
+PASS：表名和字段名是小写 snake_case，没有拼音，表名不是 order 这类保留字。
+FAIL：有不符合的名字。

@@ -4,7 +4,7 @@
 
 记录格式：任务编号、是否装了 skill、模型、通过的检查点数 / 总数、明显的问题。
 
-第 1、3、5 题，以及第 6 题中 Python、JavaScript、Go、C#、SQL、Bash 六行，在 `evals/` 下另有可自动运行的用例目录（`spring-register`、`vue-order-list`、`keep-project-style`、`python-product-api`、`express-file-upload`、`go-http-service`、`aspnet-todo-api`、`mysql-order-schema`、`bash-backup-rotate`），检查项比这里更细。
+第 1、3、5 题，以及第 6 题中 Python、JavaScript、Go、C#、SQL、Bash 六行，在 `evals/` 下另有可自动运行的用例目录（`spring-register`、`vue-order-list`、`keep-project-style`、`python-product-api`、`express-file-upload`、`go-http-service`、`aspnet-todo-api`、`mysql-order-schema`、`bash-backup-rotate`），检查项比这里更细，运行方法见 [evals/README.md](README.md)。
 
 ## 1. Spring Boot 注册接口（新项目）
 

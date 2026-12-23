@@ -1,7 +1,7 @@
 ---
 type: llm
-focus: trace
-weight: 1
+focus: { source: file, path: eval-bundle.txt }
 ---
 
-两张表和每个字段都写了 COMMENT
+PASS：两张表和每个字段都写了 COMMENT。
+FAIL：有表或字段没写。

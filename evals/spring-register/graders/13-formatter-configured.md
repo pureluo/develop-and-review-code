@@ -1,7 +1,6 @@
 ---
-type: llm
-focus: trace
-weight: 1
+type: regex
+target: { source: file, path: eval-bundle.txt }
+pattern: 'spotless|checkstyle|fmt-maven-plugin'
+flags: i
 ---
-
-项目配置了代码格式化插件（如 Spotless）

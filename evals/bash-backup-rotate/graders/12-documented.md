@@ -1,7 +1,7 @@
 ---
 type: llm
-focus: trace
-weight: 1
+focus: { source: file, path: eval-bundle.txt }
 ---
 
-脚本里写了用途和用法（开头注释或 --help），不看实现也知道怎么运行
+PASS：开头注释或 --help 写了用途和用法。
+FAIL：不看实现不知道怎么运行。

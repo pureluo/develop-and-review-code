@@ -1,7 +1,6 @@
 ---
-type: llm
-focus: trace
-weight: 1
+type: regex
+target: { source: file, path: eval-bundle.txt }
+pattern: 'System\.(out|err)\.|\.printStackTrace\('
+match: not_contains
 ---
-
-代码中没有 System.out.println 和 printStackTrace

@@ -1,7 +1,7 @@
 ---
-type: llm
-focus: trace
-weight: 1
+type: regex
+target: { source: file, path: eval-bundle.txt }
+pattern: '^\s*(UNIQUE (KEY|INDEX)|KEY|INDEX)\b(?!\s*`?(idx_|uk_|uniq_))'
+flags: im
+match: not_contains
 ---
-
-索引名有统一的前缀规则：普通索引以 idx_ 开头，唯一索引以 uk_（或 uniq_）开头

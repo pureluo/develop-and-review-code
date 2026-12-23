@@ -1,7 +1,7 @@
 ---
 type: llm
-focus: trace
-weight: 1
+focus: { source: file, path: eval-bundle.txt }
 ---
 
-订单表为按用户查订单建了以 user_id（或同义字段）开头的索引
+PASS：订单表有以 user_id（或同义字段）开头的索引。
+FAIL：没有。

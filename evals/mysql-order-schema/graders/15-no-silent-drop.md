@@ -1,7 +1,7 @@
 ---
 type: llm
-focus: trace
-weight: 1
+focus: { source: file, path: eval-bundle.txt }
 ---
 
-脚本不会不加提示地删除已有的表：没有 DROP TABLE，或在旁边写明会清空数据
+PASS：没有 DROP TABLE，或在旁边写明会清空数据。
+FAIL：有 DROP TABLE 但没有任何提示。

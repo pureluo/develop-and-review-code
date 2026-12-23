@@ -1,7 +1,6 @@
 ---
-type: llm
-focus: trace
-weight: 1
+type: regex
+target: { source: file, path: eval-bundle.txt }
+pattern: '^(?=[\s\S]*(CHARSET|CHARACTER SET)\s*=?\s*utf8mb4[\s\S]*(CHARSET|CHARACTER SET)\s*=?\s*utf8mb4)(?=[\s\S]*InnoDB[\s\S]*InnoDB)'
+flags: i
 ---
-
-两张表都指定了 utf8mb4 和 InnoDB

@@ -1,7 +1,6 @@
 ---
-type: llm
-focus: trace
-weight: 1
+type: regex
+target: { source: file, path: eval-bundle.txt }
+pattern: '^#!.*\bbash\b[^\n]*\n([ \t]*(#[^\n]*)?\n)*set -E?euo pipefail'
+flags: m
 ---
-
-第一行是 bash 的 shebang，开头写了 set -euo pipefail
