@@ -59,6 +59,7 @@ Service 写成“接口加实现类”是国内 Java 项目最常见的写法，
 - 入参校验：DTO 字段加 `@NotBlank`、`@Size`、`@Pattern` 等注解，Controller 参数加 `@Valid` 或 `@Validated`。
 - 返回值统一包成项目的 `Result<T>`。新项目按 [接口设计指南](../api-design.md) 建 `Result<T>` 和错误码枚举。
 - 业务错误抛自定义的 `BusinessException`，带上错误码，由一个 `@RestControllerAdvice` 统一转成返回体。
+- 唯一索引冲突时，Spring 抛出 `DataIntegrityViolationException`（MyBatis 抛的 `DuplicateKeyException` 是它的子类）。在 Service 中捕获后转成 `BusinessException`。JPA 要用 `saveAndFlush`，否则到事务提交时才报错，方法里捕获不到。
 - 事务加在 Service 的公有方法上，写成 `@Transactional(rollbackFor = Exception.class)`。同一个类里的方法互相调用不经过事务代理，事务不会生效。
 - 可变的配置放 `application.yml`，一组相关配置用 `@ConfigurationProperties` 绑定成类。地址、账号、密钥不写死在代码里。
 - 实体和 VO 之间的转换集中在一处：项目已用 MapStruct 或专门的转换类就沿用，没有时在 Service 里写私有的转换方法。
