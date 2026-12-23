@@ -32,6 +32,7 @@
 - FastAPI：请求和响应用 Pydantic 模型声明，路由按模块拆到 `APIRouter`，数据库会话、当前用户等依赖用 `Depends` 注入。`async def` 里不调用会阻塞的同步函数。
 - Flask：用应用工厂和蓝图组织路由。
 - 接口的返回格式按 [接口设计指南](../api-design.md)，包括框架自带的参数校验错误。
+- 时间用带时区的 `datetime`，如 `datetime.now(timezone.utc)`。Django 保持 `USE_TZ = True`，用 `timezone.now()`。
 
 ## 注释和测试
 
