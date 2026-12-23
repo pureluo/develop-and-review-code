@@ -24,7 +24,7 @@
 
 - 表和字段都写注释：MySQL 用 `COMMENT`，PostgreSQL 用 `COMMENT ON`。
 - 金额用 `DECIMAL`，不用 `FLOAT`、`DOUBLE`。
-- 时间用数据库的日期时间类型，PostgreSQL 用 `timestamptz`。不用字符串存时间。
+- 时间用数据库的日期时间类型，PostgreSQL 用 `timestamptz`。MySQL 的 `DATETIME` 不保存时区，应用和数据库连接要用同一个时区，新项目用 UTC。不用字符串存时间。
 - MySQL 的字符集用 `utf8mb4`。
 - 字段默认 `NOT NULL`，确实可能没有值的字段才允许 `NULL`。只给有合理初始值的字段设默认值，如状态、计数、创建时间。订单号、用户 id、金额这类必须由业务填写的字段不设默认值，漏填时让数据库直接报错。
 - 经常出现在查询条件、关联条件和排序中的字段加索引。

@@ -78,7 +78,7 @@ Service 写成“接口加实现类”是国内 Java 项目最常见的写法，
 | 场景 | 用 | 不用 |
 | --- | --- | --- |
 | 金额、精确小数 | `BigDecimal`，用 `new BigDecimal("0.1")` 或 `BigDecimal.valueOf(0.1)` 创建，用 `compareTo` 比较 | `double`、`float`；`new BigDecimal(0.1)`；用 `equals` 比较大小 |
-| 日期时间 | `LocalDate`、`LocalDateTime`、`Instant`、`DateTimeFormatter` | `Date`、`Calendar`、`SimpleDateFormat` |
+| 日期时间 | `LocalDate`、`LocalDateTime`、`Instant`、`DateTimeFormatter`；接口返回的时间用 `Instant` 或 `OffsetDateTime`，`LocalDateTime` 不带时区 | `Date`、`Calendar`、`SimpleDateFormat` |
 | 判断相等 | `Objects.equals(a, b)`，或用常量调用 `"PAID".equals(status)` | 用 `==` 比较字符串，用可能为空的变量调用 `equals` |
 | 循环里拼接字符串 | `StringBuilder` | `+=` |
 | 声明集合 | `List<String> names = new ArrayList<>();` | 用实现类声明变量，省略泛型 |

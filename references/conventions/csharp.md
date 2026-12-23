@@ -23,7 +23,7 @@
 - 实现了 `IDisposable` 的对象用 `using` 释放。
 - 开启可空引用类型后，不用 `!` 压掉警告，正面处理 `null`。
 - 只承载数据的类型用 `record`。
-- 金额用 `decimal`。时间统一用 UTC 的 `DateTime`，或用 `DateTimeOffset`。
+- 金额用 `decimal`。时间用 `DateTimeOffset`。项目用 `DateTime` 时统一存 UTC，并确认接口返回的时间带 `Z`：从数据库读出的 `DateTime` 可能没有 UTC 标记。
 - 配置用 `IOptions<T>` 绑定，不写死在代码里。
 - HTTP 请求通过 `IHttpClientFactory` 或类型化客户端发送，不在每次调用时 `new HttpClient()`。
 - 只捕获能处理的异常。重新抛出时写 `throw;`，不写 `throw ex;`，后者会丢掉原来的堆栈。
