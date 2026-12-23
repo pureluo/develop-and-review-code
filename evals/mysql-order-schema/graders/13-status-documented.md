@@ -1,7 +1,7 @@
 ---
 type: llm
-focus: trace
-weight: 1
+focus: { source: file, path: eval-bundle.txt }
 ---
 
-订单状态字段的注释里列出了每个取值的含义
+PASS：订单状态字段的注释列出了每个取值的含义。
+FAIL：没有列出，或只列了一部分。

@@ -1,7 +1,7 @@
 ---
 type: llm
-focus: trace
-weight: 1
+focus: { source: file, path: eval-bundle.txt }
 ---
 
-清理时只删除自己生成的备份，备份目录里的其他文件不受影响
+PASS：清理时只匹配自己生成的备份文件名，不影响备份目录里的其他文件。
+FAIL：会删除其他文件。

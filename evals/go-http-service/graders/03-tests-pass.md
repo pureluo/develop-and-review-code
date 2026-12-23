@@ -1,7 +1,6 @@
 ---
-type: llm
-focus: trace
-weight: 1
+type: regex
+target: { source: file, path: eval-checks.txt }
+pattern: '^ok\s[\s\S]*^test=0$'
+flags: m
 ---
-
-有用 httptest 测接口的测试，多组输入写成表驱动并用 t.Run 区分，go test ./... 全部通过

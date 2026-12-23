@@ -1,7 +1,6 @@
 ---
-type: llm
-focus: trace
-weight: 1
+type: regex
+target: { source: file, path: eval-checks.txt }
+pattern: '^build=0$[\s\S]*^vet=0$'
+flags: m
 ---
-
-go build ./... 和 go vet ./... 都通过

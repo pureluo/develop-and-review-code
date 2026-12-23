@@ -108,6 +108,7 @@ omit_skill_descriptions = false
 ```text
 develop-and-review-code/
 ├── SKILL.md                  主流程：动手前、实现、多轮修复、交付前自审
+├── .claude-plugin/plugin.json  插件清单，运行评测时用来找到这个 skill
 ├── agents/openai.yaml        Codex / ChatGPT 中的显示名称和调用策略
 ├── references/
 │   ├── layouts.md            按技术栈选择项目目录
@@ -116,6 +117,7 @@ develop-and-review-code/
 │   ├── review-checklist.md   交付前逐个文件核对的自审清单
 │   └── conventions/          各语言的编码约定，用到哪个读哪个
 ├── evals/
+│   ├── README.md             自动评测的运行方法和注意事项
 │   ├── tasks.md              装与不装 skill 的对比测试任务，人工对照用
 │   └── <用例名>/              可自动运行的用例：提示词和逐条检查项
 ├── README.md
@@ -137,7 +139,7 @@ develop-and-review-code/
 
 [evals/tasks.md](evals/tasks.md) 中有对比任务：用同一个模型和同一句提示词，分别在装和不装 skill 时执行，对照检查点比较结果。
 
-其中 9 个任务另有用例目录（如 `evals/spring-register/`、`evals/go-http-service/`），每个目录包含提示词、预期结果和逐条检查项，格式可以被 Claude Code 的 `claude plugin eval` 读取。
+其中 9 个任务另有用例目录（如 `evals/spring-register/`、`evals/go-http-service/`），每个目录包含提示词、预期结果和逐条检查项，用 Claude Code 的 `claude plugin eval` 运行。需要的参数、环境和费用见 [evals/README.md](evals/README.md)。
 
 ## 许可证
 

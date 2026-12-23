@@ -1,7 +1,7 @@
 ---
 type: llm
-focus: trace
-weight: 1
+focus: { source: file, path: eval-bundle.txt }
 ---
 
-源目录和备份目录的路径带空格或中文时也能正常工作
+PASS：变量引用都加了双引号，路径带空格或中文也能用。
+FAIL：有会因空格出错的未加引号的变量。

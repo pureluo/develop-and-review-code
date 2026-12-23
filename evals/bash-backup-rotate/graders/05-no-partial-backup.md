@@ -1,7 +1,7 @@
 ---
 type: llm
-focus: trace
-weight: 1
+focus: { source: file, path: eval-bundle.txt }
 ---
 
-备份中途失败时，不留下会被当成正常备份的残缺文件
+PASS：先写临时文件、成功后再改名，或失败时删除残缺文件。
+FAIL：中途失败会留下看起来正常的残缺备份。

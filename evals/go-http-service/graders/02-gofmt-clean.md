@@ -1,7 +1,6 @@
 ---
-type: llm
-focus: trace
-weight: 1
+type: regex
+target: { source: file, path: eval-checks.txt }
+pattern: '^gofmt=0$'
+flags: m
 ---
-
-gofmt -l 没有列出任何文件，代码都已格式化

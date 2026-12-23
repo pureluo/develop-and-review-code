@@ -1,7 +1,7 @@
 ---
-type: llm
-focus: trace
-weight: 1
+type: regex
+target: { source: file, path: eval-bundle.txt }
+pattern: '\$\(\s*ls\b|^\s*ls\s[^\n|]*\|'
+flags: m
+match: not_contains
 ---
-
-挑选要删除的旧备份时不解析 ls 的输出（用通配符、find 或数组）

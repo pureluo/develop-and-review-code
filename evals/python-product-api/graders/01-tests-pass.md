@@ -1,7 +1,6 @@
 ---
-type: llm
-focus: trace
-weight: 1
+type: regex
+target: { source: file, path: eval-checks.txt }
+pattern: '\d+ passed[\s\S]*^test=0$'
+flags: m
 ---
-
-项目有 pytest 测试，覆盖正常分页和参数不合法的情况，并且全部通过

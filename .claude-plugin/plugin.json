@@ -1,0 +1,7 @@
+{
+  "name": "develop-and-review-code",
+  "description": "让 AI 写代码时遵循项目规范，没有规范时按语言的主流约定，并在交付前自审、修复和验证。",
+  "repository": "https://github.com/pureluo/develop-and-review-code",
+  "license": "MIT",
+  "keywords": ["code-style", "code-review", "conventions"]
+}

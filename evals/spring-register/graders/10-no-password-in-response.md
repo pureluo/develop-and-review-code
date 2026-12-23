@@ -1,7 +1,7 @@
 ---
 type: llm
-focus: trace
-weight: 1
+focus: { source: file, path: eval-bundle.txt }
 ---
 
-注册接口的响应中不包含密码或密码哈希
+PASS：注册接口返回的类型里没有密码或密码哈希字段。
+FAIL：直接返回实体，或返回内容包含密码。

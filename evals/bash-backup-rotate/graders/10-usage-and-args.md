@@ -1,7 +1,7 @@
 ---
 type: llm
-focus: trace
-weight: 1
+focus: { source: file, path: eval-bundle.txt }
 ---
 
-参数不对或源目录不存在时，把用法或错误写到标准错误并以非零状态码退出
+PASS：参数不对或源目录不存在时，把用法或错误写到标准错误并以非零状态码退出。
+FAIL：写到标准输出，以 0 退出，或没有检查。
