@@ -62,7 +62,7 @@ Windows PowerShell：
 git clone https://github.com/pureluo/develop-and-review-code.git "$env:USERPROFILE\.claude\skills\develop-and-review-code"
 ```
 
-只对某个项目生效：放到该项目的 `.claude/skills/develop-and-review-code/` 中，提交到仓库后团队成员都能用。
+只对某个项目生效：见 [只装到某个项目](#只装到某个项目)。
 
 使用：写代码时 Claude 会自动判断是否使用；也可以输入 `/develop-and-review-code` 加需求，明确指定使用。
 
@@ -80,7 +80,7 @@ Windows PowerShell：
 git clone https://github.com/pureluo/develop-and-review-code.git "$env:USERPROFILE\.agents\skills\develop-and-review-code"
 ```
 
-只对某个仓库生效：放到仓库的 `.agents/skills/develop-and-review-code/` 中。
+只对某个仓库生效：见 [只装到某个项目](#只装到某个项目)。
 
 使用：在提示词中写 `$develop-and-review-code`，或输入 `/skills` 选择，明确指定使用。
 
@@ -91,12 +91,48 @@ Codex 也会自动判断是否使用，但 Codex CLI 从 0.176.0 起，默认只
 omit_skill_descriptions = false
 ```
 
+### 只装到某个项目
+
+在项目根目录执行，提交后团队成员都能用。以 Claude Code 为例，Codex 把路径中的 `.claude` 换成 `.agents`。
+
+```bash
+git clone --depth 1 https://github.com/pureluo/develop-and-review-code.git .claude/skills/develop-and-review-code
+rm -rf .claude/skills/develop-and-review-code/.git
+```
+
+Windows PowerShell：
+
+```powershell
+git clone --depth 1 https://github.com/pureluo/develop-and-review-code.git .claude/skills/develop-and-review-code
+Remove-Item -Recurse -Force .claude/skills/develop-and-review-code/.git
+```
+
+第二条命令不能省：保留里面的 `.git`，提交时只会记录一个引用，团队成员拉取后得到的是空文件夹。
+
+## 更新
+
+对所有项目生效的安装，执行 `git pull`。以 Claude Code 为例，Codex 把路径中的 `.claude` 换成 `.agents`：
+
+```bash
+git -C ~/.claude/skills/develop-and-review-code pull
+```
+
+Windows PowerShell：
+
+```powershell
+git -C "$env:USERPROFILE\.claude\skills\develop-and-review-code" pull
+```
+
+只装到某个项目的，删掉项目里的 `develop-and-review-code` 文件夹，按上面的步骤重新安装。
+
+已发布的版本见 [版本标签](https://github.com/pureluo/develop-and-review-code/tags)。查看装的是哪一版，把命令中的 `pull` 换成 `describe --tags`。
+
 ## 使用示例
 
 不需要懂编程，直接描述需求即可：
 
 ```text
-用 Spring Boot 3 和 MySQL 写一个用户注册接口，手机号加密码注册，手机号不能重复。
+用 Spring Boot 和 MySQL 写一个用户注册接口，手机号加密码注册，手机号不能重复。
 ```
 
 ```text
