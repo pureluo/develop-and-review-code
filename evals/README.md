@@ -63,3 +63,4 @@ claude plugin eval . --case keep-project-style --runs 1 --scaffold --allow-tools
 
 - 正则用 JavaScript 语法。用到 `(?!` 判断“没有出现”时不要加 `m` 标志，否则 `^` 会匹配到后面的行，检查永远通过。
 - `llm` 检查项写清 PASS 和 FAIL 的条件，`focus` 指向文件或 `last_message`，不用 `trace`。
+- 改完运行 `node scripts/check.mjs`。

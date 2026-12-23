@@ -116,6 +116,7 @@ develop-and-review-code/
 │   ├── api-design.md         HTTP 接口和公共方法的设计约定
 │   ├── review-checklist.md   交付前逐个文件核对的自审清单
 │   └── conventions/          各语言的编码约定，用到哪个读哪个
+├── scripts/check.mjs         检查链接、SKILL.md 和评测用例的格式
 ├── evals/
 │   ├── README.md             自动评测的运行方法和注意事项
 │   ├── tasks.md              装与不装 skill 的对比测试任务，人工对照用
@@ -140,6 +141,8 @@ develop-and-review-code/
 [evals/tasks.md](evals/tasks.md) 中有对比任务：用同一个模型和同一句提示词，分别在装和不装 skill 时执行，对照检查点比较结果。
 
 其中 9 个任务另有用例目录（如 `evals/spring-register/`、`evals/go-http-service/`），每个目录包含提示词、预期结果和逐条检查项，用 Claude Code 的 `claude plugin eval` 运行。需要的参数、环境和费用见 [evals/README.md](evals/README.md)。
+
+修改文档或用例后，用 Node.js 18 及以上运行 `node scripts/check.mjs` 检查格式，不需要安装依赖。
 
 ## 许可证
 
